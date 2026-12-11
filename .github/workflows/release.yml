@@ -126,20 +126,20 @@ jobs:
           exit-code: "0"
 
       # Bind build origin to the exact image digest.
-      # - name: Create GitHub provenance attestation
-      #   uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
-      #   with:
-      #     subject-name: ${{ env.IMAGE }}
-      #     subject-digest: ${{ steps.image.outputs.digest }}
-      #     push-to-registry: true
+      - name: Create GitHub provenance attestation
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-name: ${{ env.IMAGE }}
+          subject-digest: ${{ steps.image.outputs.digest }}
+          push-to-registry: true
 
-      # - name: Create GitHub SBOM attestation
-      #   uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
-      #   with:
-      #     subject-name: ${{ env.IMAGE }}
-      #     subject-digest: ${{ steps.image.outputs.digest }}
-      #     sbom-path: sbom.spdx.json
-      #     push-to-registry: true
+      - name: Create GitHub SBOM attestation
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-name: ${{ env.IMAGE }}
+          subject-digest: ${{ steps.image.outputs.digest }}
+          sbom-path: sbom.spdx.json
+          push-to-registry: true
 
       # Authenticate the inventory and vulnerability statements about this digest.
       - name: Create Cosign SBOM attestation
