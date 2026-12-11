@@ -145,12 +145,12 @@ jobs:
       - name: Create Cosign SBOM attestation
         env:
           DIGEST: ${{ steps.image.outputs.digest }}
-        run: cosign attest --yes --type spdxjson --predicate sbom.spdx.json "${IMAGE}@${DIGEST}"
+        run: cosign attest --signing-config signing-config.json --yes --type spdxjson --predicate sbom.spdx.json "${IMAGE}@${DIGEST}"
 
       - name: Create Cosign vulnerability attestation
         env:
           DIGEST: ${{ steps.image.outputs.digest }}
-        run: cosign attest --yes --type vuln --predicate trivy-vuln.json "${IMAGE}@${DIGEST}"
+        run: cosign attest --signing-config signing-config.json --yes --type vuln --predicate trivy-vuln.json "${IMAGE}@${DIGEST}"
 
       - name: Record image digest
         env:
